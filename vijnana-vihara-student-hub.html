@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vijnana Vihara Student Hub</title>
+  <meta name="description" content="Official Hostel Portal for Vijnana Vihara School, Nutakki – study hours, announcements, staff contacts & more.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #1b4332;
+      --primary-dark: #0d2b1f;
+      --primary-mid: #2d6a4f;
+      --accent: #f4a12e;
+      --accent2: #e63946;
+      --accent3: #52b788;
+      --light: #f0faf4;
+      --text: #1a2e22;
+      --text-light: #4a6358;
+      --border: #c8e6d4;
+      --shadow: 0 4px 24px rgba(27,67,50,0.10);
+      --shadow-lg: 0 8px 40px rgba(27,67,50,0.18);
+      --radius: 16px;
+      --tr: all 0.3s cubic-bezier(.4,0,.2,1);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Poppins',sans-serif;color:var(--text);background:#fff;overflow-x:hidden;}
+    a{text-decoration:none;color:inherit;transition:var(--tr);}
+    ul{list-style:none;}
+    ::-webkit-scrollbar{width:7px;}
+    ::-webkit-scrollbar-track{background:var(--light);}
+    ::-webkit-scrollbar-thumb{background:var(--primary);border-radius:99px;}
+
+    /* NAVBAR */
+    .navbar{position:sticky;top:0;z-index:1000;background:var(--primary);border-bottom:4px solid var(--accent);box-shadow:0 2px 20px rgba(13,43,31,0.3);}
+    .nav-inner{max-width:1250px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:68px;gap:12px;}
+    .nav-brand{display:flex;align-items:center;gap:11px;color:#fff;}
+    .logo-box{width:44px;height:44px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;box-shadow:0 2px 10px rgba(244,161,46,0.45);flex-shrink:0;}
+    .brand-text{display:flex;flex-direction:column;line-height:1.2;}
+    .brand-text .b1{font-size:.95rem;font-weight:800;letter-spacing:.3px;}
+    .brand-text .b2{font-size:.7rem;font-weight:400;opacity:.8;letter-spacing:.2px;}
+    .desktop-nav{display:flex;align-items:center;gap:2px;}
+    .nav-pill{padding:7px 12px;border-radius:8px;color:rgba(255,255,255,0.82);font-size:.82rem;font-weight:500;transition:var(--tr);}
+    .nav-pill:hover,.nav-pill.active{background:rgba(255,255,255,0.15);color:#fff;}
+    .hamburger{display:none;background:none;border:none;cursor:pointer;color:#fff;font-size:1.5rem;padding:4px 6px;}
+
+    .mob-panel{display:none;position:fixed;inset:0;z-index:9999;background:var(--primary-dark);flex-direction:column;padding:28px 24px;transform:translateX(-100%);transition:transform .35s ease;}
+    .mob-panel.open{transform:translateX(0);}
+    .mob-close{align-self:flex-end;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;margin-bottom:28px;line-height:1;}
+    .mob-panel a{color:rgba(255,255,255,.88);font-size:1.05rem;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:12px;}
+    .mob-panel a:hover{color:var(--accent);}
+
+    /* MARQUEE */
+    .marquee-strip{background:var(--accent);color:#fff;padding:7px 0;font-size:.83rem;font-weight:500;overflow:hidden;}
+    .mq-inner{max-width:1250px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:10px;}
+    .mq-inner i{flex-shrink:0;}
+    marquee span{margin:0 26px;}
+    marquee span i{font-size:.4rem;vertical-align:middle;margin-right:5px;}
+
+    /* HERO */
+    .hero{background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 55%,var(--primary-mid) 100%);min-height:520px;display:flex;align-items:center;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='52' height='52' viewBox='0 0 52 52' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='26' cy='26' r='4'/%3E%3C/g%3E%3C/svg%3E");}
+    .hero-wrap{max-width:1250px;margin:0 auto;padding:80px 24px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;position:relative;z-index:1;}
+    .hero-text h1{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.8vw,3.2rem);color:#fff;line-height:1.2;margin-bottom:8px;}
+    .hero-text h1 span{color:var(--accent);}
+    .hero-caption{font-size:1rem;color:rgba(255,255,255,.75);font-style:italic;margin-bottom:6px;font-family:'Playfair Display',serif;}
+    .hero-text p{color:rgba(255,255,255,.72);font-size:.93rem;margin:14px 0 28px;line-height:1.78;}
+    .hero-badges{display:flex;gap:10px;flex-wrap:wrap;}
+    .badge-pill{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);color:#fff;padding:8px 16px;border-radius:99px;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:7px;}
+    .badge-pill i{color:var(--accent);}
+    .hero-cards{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+    .hcard{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:18px 14px;text-align:center;backdrop-filter:blur(6px);transition:var(--tr);color:#fff;cursor:pointer;display:block;}
+    .hcard:hover{background:rgba(255,255,255,.2);transform:translateY(-4px);color:#fff;}
+    .hcard i{font-size:1.6rem;color:var(--accent);margin-bottom:8px;display:block;}
+    .hcard span{font-size:.82rem;font-weight:600;}
+
+    /* QUICK ACCESS */
+    .quick{padding:24px 0;background:var(--light);}
+    .quick-row{max-width:1250px;margin:0 auto;padding:0 24px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+    .qi{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;padding:14px 18px;border-radius:12px;box-shadow:var(--shadow);min-width:82px;transition:var(--tr);text-decoration:none;color:var(--text);}
+    .qi:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);color:var(--primary);}
+    .qi i{font-size:1.4rem;color:var(--primary);}
+    .qi span{font-size:.74rem;font-weight:600;color:var(--text-light);}
+
+    /* SECTIONS */
+    .section{padding:68px 0;}
+    .section-alt{background:var(--light);}
+    .container{max-width:1250px;margin:0 auto;padding:0 24px;}
+    .sec-hd{text-align:center;margin-bottom:44px;}
+    .sec-hd h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,2.8vw,2.2rem);color:var(--primary);margin-bottom:8px;}
+    .sec-hd p{color:var(--text-light);font-size:.92rem;max-width:500px;margin:0 auto;}
+    .uline{width:52px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));margin:10px auto 0;}
+
+    /* fade-up */
+    .fu{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;}
+    .fu.vis{opacity:1;transform:translateY(0);}
+
+    /* ANNOUNCEMENTS */
+    .ann-list{display:flex;flex-direction:column;gap:13px;max-width:820px;margin:0 auto;}
+    .ann{background:#fff;border-radius:12px;padding:17px 20px;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow);border-left:4px solid var(--accent);transition:var(--tr);}
+    .ann:hover{transform:translateX(4px);box-shadow:var(--shadow-lg);}
+    .ann-ic{color:var(--accent);font-size:1.15rem;flex-shrink:0;margin-top:3px;}
+    .ann h4{font-size:.93rem;font-weight:700;margin-bottom:4px;color:var(--primary);}
+    .ann p{font-size:.84rem;color:var(--text-light);line-height:1.6;}
+    .ann-date{font-size:.73rem;color:var(--text-light);margin-top:5px;}
+    .tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.7rem;font-weight:700;margin-left:7px;}
+    .tag-new{background:#ecfdf5;color:#059669;}
+    .tag-urg{background:#fef2f2;color:#e63946;}
+    .tag-info{background:#eff6ff;color:#1d4ed8;}
+
+    /* MESS */
+    .mess-upload-box{max-width:700px;margin:0 auto;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+    .mess-top{background:var(--primary);color:#fff;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;}
+    .mess-top h3{font-size:1rem;font-weight:700;}
+    .mess-top span{background:var(--accent);padding:3px 12px;border-radius:99px;font-size:.77rem;font-weight:700;}
+    .mess-img-area{padding:20px;text-align:center;}
+    .mess-img-area img{width:100%;border-radius:10px;object-fit:cover;}
+    .mess-placeholder{border:2.5px dashed var(--border);border-radius:12px;padding:60px 20px;color:var(--text-light);font-size:.9rem;text-align:center;}
+    .mess-placeholder i{font-size:2.5rem;color:var(--border);display:block;margin-bottom:12px;}
+    .mess-timings{padding:0 20px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+    .mt-box{background:var(--light);border-radius:10px;padding:12px;text-align:center;}
+    .mt-box .label{font-size:.72rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.5px;}
+    .mt-box .time{font-size:.88rem;font-weight:600;color:var(--text-light);margin-top:3px;}
+
+    /* STUDY */
+    .study-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+    .study-card{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border-left:5px solid var(--accent3);}
+    .study-card h3{font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+    .tr-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:.85rem;}
+    .tr-row:last-child{border-bottom:none;}
+    .tr-row .lbl{color:var(--text-light);}
+    .tr-row .tm{font-weight:700;color:var(--primary);}
+    .rules-list li{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid var(--border);font-size:.84rem;color:var(--text-light);}
+    .rules-list li:last-child{border-bottom:none;}
+    .rules-list li i{color:var(--accent3);flex-shrink:0;margin-top:3px;}
+
+    /* DAILY SCHEDULE TABS */
+    .sched-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+    .stab{padding:7px 16px;border-radius:8px;border:2px solid var(--border);background:#fff;font-size:.82rem;font-weight:600;color:var(--text-light);cursor:pointer;transition:var(--tr);}
+    .stab.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+    .sched-panel{display:none;}
+    .sched-panel.active{display:block;}
+    .sched-table{width:100%;border-collapse:collapse;font-size:.83rem;}
+    .sched-table th{background:var(--primary);color:#fff;padding:9px 12px;text-align:left;}
+    .sched-table td{padding:8px 12px;border-bottom:1px solid var(--border);color:var(--text);}
+    .sched-table tr:last-child td{border-bottom:none;}
+    .sched-table tr:nth-child(even) td{background:var(--light);}
+
+    /* CONTACTS */
+    .contacts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;}
+    .ccard{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);text-align:center;transition:var(--tr);}
+    .ccard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);}
+    .cavatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-mid));display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#fff;margin:0 auto 12px;}
+    .ccard h4{font-size:.93rem;font-weight:700;color:var(--primary);margin-bottom:3px;}
+    .ccard .role{font-size:.77rem;color:var(--text-light);margin-bottom:11px;}
+    .clinks{display:flex;flex-direction:column;gap:6px;}
+    .clink{display:flex;align-items:center;gap:7px;justify-content:center;font-size:.8rem;color:var(--text-light);transition:var(--tr);}
+    .clink:hover{color:var(--primary);}
+    .clink i{font-size:.85rem;color:var(--primary);}
+
+    /* EVENTS */
+    .events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px;}
+    .ev-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:var(--tr);display:flex;}
+    .ev-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);}
+    .ev-date{background:var(--primary);color:#fff;min-width:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 8px;}
+    .ev-date .day{font-size:1.8rem;font-weight:800;line-height:1;font-family:'Playfair Display',serif;}
+    .ev-date .mon{font-size:.68rem;font-weight:600;letter-spacing:1px;opacity:.82;}
+    .ev-info{padding:14px 16px;flex:1;}
+    .ev-info h4{font-size:.9rem;font-weight:700;color:var(--primary);margin-bottom:5px;}
+    .ev-info p{font-size:.81rem;color:var(--text-light);line-height:1.5;}
+    .ev-tag{display:inline-block;margin-top:7px;padding:2px 9px;border-radius:99px;font-size:.7rem;font-weight:700;}
+    .et-hol{background:#fef9ec;color:#b45309;}
+    .et-ev{background:#f0fdf4;color:#15803d;}
+    .et-exam{background:#fef2f2;color:#b91c1c;}
+    .et-imp{background:#eff6ff;color:#1d4ed8;}
+
+    /* ACADEMIC CALENDAR */
+    .cal-wrap{overflow-x:auto;}
+    .cal-table{width:100%;border-collapse:collapse;font-size:.83rem;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+    .cal-table th{background:var(--primary);color:#fff;padding:11px 14px;text-align:left;white-space:nowrap;}
+    .cal-table td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top;}
+    .cal-table tr:last-child td{border-bottom:none;}
+    .cal-table tr:nth-child(even) td{background:var(--light);}
+    .cal-table .grade-label{font-weight:700;color:var(--primary);white-space:nowrap;}
+    .exam-badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700;margin:2px 3px 2px 0;}
+    .eb-pa{background:#ecfdf5;color:#047857;}
+    .eb-term{background:#eff6ff;color:#1d4ed8;}
+    .eb-rev{background:#fef9ec;color:#b45309;}
+    .eb-pre{background:#fef2f2;color:#be123c;}
+    .eb-annual{background:#f3e8ff;color:#6d28d9;}
+    .eb-board{background:#0d2b1f;color:#fff;}
+
+    /* OUTING */
+    .outing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;}
+    .ot-card{background:#fff;border-radius:12px;padding:16px;box-shadow:var(--shadow);border-left:4px solid var(--accent3);}
+    .ot-card .month{font-size:.78rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;}
+    .ot-card .dates{font-size:.88rem;font-weight:600;color:var(--text);}
+    .ot-card .no-out{color:var(--text-light);font-style:italic;font-size:.84rem;}
+
+    /* EMERGENCY */
+    .em-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:15px;}
+    .em-card{background:#fff;border-radius:12px;padding:20px;box-shadow:var(--shadow);text-align:center;border-top:3px solid var(--accent2);transition:var(--tr);}
+    .em-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+    .em-card i{font-size:1.6rem;color:var(--accent2);margin-bottom:9px;display:block;}
+    .em-card h4{font-size:.87rem;font-weight:700;color:var(--primary);margin-bottom:4px;}
+    .em-card a{font-size:.98rem;font-weight:700;color:var(--accent2);display:block;margin-top:3px;}
+    .em-card a:hover{text-decoration:underline;}
+
+    /* ENQUIRY */
+    .enq-wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;}
+    .form-card{background:#fff;border-radius:var(--radius);padding:34px;box-shadow:var(--shadow);}
+    .form-card h3{font-size:1.2rem;font-weight:700;color:var(--primary);margin-bottom:22px;display:flex;align-items:center;gap:8px;}
+    .fg{margin-bottom:16px;}
+    .fg label{display:block;font-size:.82rem;font-weight:600;color:var(--text);margin-bottom:5px;}
+    .fg input,.fg select,.fg textarea{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;font-family:inherit;font-size:.88rem;color:var(--text);background:var(--light);transition:var(--tr);outline:none;}
+    .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--primary);background:#fff;}
+    .fg textarea{resize:vertical;min-height:90px;}
+    .wa-btn{width:100%;padding:12px;background:#25D366;color:#fff;border:none;border-radius:10px;font-size:.93rem;font-weight:700;cursor:pointer;transition:var(--tr);font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;}
+    .wa-btn:hover{background:#1ebe5d;transform:translateY(-1px);}
+    .enq-info{display:flex;flex-direction:column;gap:16px;}
+    .info-blk{background:var(--primary);color:#fff;border-radius:var(--radius);padding:20px 22px;display:flex;gap:14px;align-items:flex-start;}
+    .info-blk i{font-size:1.3rem;color:var(--accent);flex-shrink:0;margin-top:2px;}
+    .info-blk h4{font-size:.9rem;font-weight:700;margin-bottom:3px;}
+    .info-blk p{font-size:.82rem;opacity:.82;line-height:1.55;}
+
+    /* FOOTER */
+    footer{background:var(--primary-dark);color:rgba(255,255,255,.78);padding:48px 0 0;}
+    .foot-grid{max-width:1250px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px;}
+    .foot-brand .fn{font-family:'Playfair Display',serif;font-size:1.3rem;color:#fff;font-weight:700;margin-bottom:8px;}
+    .foot-brand .fn span{color:var(--accent);}
+    .foot-brand p{font-size:.83rem;line-height:1.7;}
+    .foot-socials{display:flex;gap:10px;margin-top:14px;}
+    .foot-socials a{color:rgba(255,255,255,.55);font-size:1.1rem;transition:var(--tr);}
+    .foot-socials a:hover{color:var(--accent);}
+    .foot-col h4{color:#fff;font-size:.88rem;font-weight:700;margin-bottom:12px;}
+    .foot-col a{display:block;color:rgba(255,255,255,.65);font-size:.82rem;margin-bottom:7px;transition:var(--tr);}
+    .foot-col a:hover{color:var(--accent);padding-left:4px;}
+    .foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:38px;padding:16px 24px;max-width:1250px;margin-left:auto;margin-right:auto;display:flex;justify-content:space-between;align-items:center;font-size:.79rem;}
+    .foot-bottom p{color:rgba(255,255,255,.45);}
+
+    .btt{position:fixed;bottom:26px;right:26px;z-index:800;width:42px;height:42px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem;box-shadow:0 4px 16px rgba(27,67,50,.35);opacity:0;transform:translateY(18px);transition:var(--tr);cursor:pointer;border:none;}
+    .btt.vis{opacity:1;transform:translateY(0);}
+    .btt:hover{background:var(--accent);}
+
+    @media(max-width:1024px){
+      .hero-wrap{grid-template-columns:1fr;gap:36px;}
+      .hero-cards{max-width:380px;}
+      .enq-wrap{grid-template-columns:1fr;}
+      .foot-grid{grid-template-columns:1fr 1fr;}
+      .study-grid{grid-template-columns:1fr;}
+    }
+    @media(max-width:768px){
+      .desktop-nav{display:none;}
+      .hamburger{display:block;}
+      .mob-panel{display:flex;}
+      .foot-grid{grid-template-columns:1fr;}
+      .foot-bottom{flex-direction:column;gap:5px;text-align:center;}
+    }
+    @media(max-width:480px){
+      .hero-cards{grid-template-columns:1fr 1fr;}
+      .mess-timings{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-brand">
+      <div class="logo-box"><i class="fas fa-school"></i></div>
+      <div class="brand-text">
+        <span class="b1">Vijnana Vihara Student Hub</span>
+        <span class="b2">School & Hostel · Nutakki</span>
+      </div>
+    </a>
+    <nav class="desktop-nav">
+      <a href="#announcements" class="nav-pill">📢 Notices</a>
+      <a href="#mess" class="nav-pill">🍛 Mess</a>
+      <a href="#study" class="nav-pill">📚 Study</a>
+      <a href="#contacts" class="nav-pill">👨‍🏫 Staff</a>
+      <a href="#events" class="nav-pill">📅 Events</a>
+      <a href="#academic" class="nav-pill">🗓️ Exams</a>
+      <a href="#emergency" class="nav-pill">📞 Emergency</a>
+      <a href="#enquiry" class="nav-pill">✉️ Enquiry</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- MOBILE PANEL -->
+<div class="mob-panel" id="mobPanel">
+  <button class="mob-close" id="mobClose">&times;</button>
+  <a href="#announcements" onclick="cn()"><i class="fas fa-bullhorn"></i> Notices & Announcements</a>
+  <a href="#mess" onclick="cn()"><i class="fas fa-utensils"></i> Mess Schedule</a>
+  <a href="#study" onclick="cn()"><i class="fas fa-book-open"></i> Study Hours & Schedule</a>
+  <a href="#contacts" onclick="cn()"><i class="fas fa-user-tie"></i> Warden & Staff</a>
+  <a href="#events" onclick="cn()"><i class="fas fa-calendar-alt"></i> Events & Holidays</a>
+  <a href="#academic" onclick="cn()"><i class="fas fa-clipboard-list"></i> Exam Schedule</a>
+  <a href="#emergency" onclick="cn()"><i class="fas fa-phone-alt"></i> Emergency Contacts</a>
+  <a href="#enquiry" onclick="cn()"><i class="fab fa-whatsapp"></i> Enquiry via WhatsApp</a>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="mq-inner">
+    <i class="fas fa-bullhorn"></i>
+    <div style="overflow:hidden;flex:1;">
+      <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
+        <span><i class="fas fa-circle"></i> 🌞 Summer Holidays declared – School reopens on 12th June 2026</span>
+        <span><i class="fas fa-circle"></i> Gate closing time: 9:45 PM sharp – All students must be inside</span>
+        <span><i class="fas fa-circle"></i> Strict silence during study hours – No noise in hostel corridors</span>
+        <span><i class="fas fa-circle"></i> No student may leave hostel without warden's permission</span>
+        <span><i class="fas fa-circle"></i> Mobile phones NOT permitted inside hostel premises</span>
+        <span><i class="fas fa-circle"></i> Parents must sign gate register before taking students out</span>
+      </marquee>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-wrap">
+    <div class="hero-text fu">
+      <h1>Vijnana Vihara<br><span>Student Hub</span></h1>
+      <p class="hero-caption">"Where Young Minds Rest, Grow &amp; Shine"</p>
+      <p>A safe, disciplined, and nurturing home away from home for students of Classes 1–10 at Vijnana Vihara School, Nutakki (Affiliated to CBSE, New Delhi – Affiliation No: 130693). Quality academic support, wholesome meals, and a caring environment.</p>
+      <div class="hero-badges">
+        <div class="badge-pill"><i class="fas fa-user-graduate"></i> Classes 1 – 10</div>
+        <div class="badge-pill"><i class="fas fa-map-marker-alt"></i> Nutakki</div>
+        <div class="badge-pill"><i class="fas fa-shield-alt"></i> 24×7 Supervised</div>
+        <div class="badge-pill"><i class="fas fa-certificate"></i> CBSE Affiliated</div>
+      </div>
+    </div>
+    <div class="hero-cards fu" style="transition-delay:.2s">
+      <a href="#mess" class="hcard"><i class="fas fa-utensils"></i><span>Mess Schedule</span></a>
+      <a href="#study" class="hcard"><i class="fas fa-book-open"></i><span>Study Hours</span></a>
+      <a href="#contacts" class="hcard"><i class="fas fa-user-tie"></i><span>Warden</span></a>
+      <a href="#events" class="hcard"><i class="fas fa-calendar-alt"></i><span>Events</span></a>
+      <a href="#academic" class="hcard"><i class="fas fa-clipboard-list"></i><span>Exams</span></a>
+      <a href="#emergency" class="hcard"><i class="fas fa-phone-alt"></i><span>Emergency</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK ACCESS -->
+<div class="quick">
+  <div class="quick-row">
+    <a href="#announcements" class="qi"><i class="fas fa-bullhorn"></i><span>Notices</span></a>
+    <a href="#mess" class="qi"><i class="fas fa-utensils"></i><span>Mess</span></a>
+    <a href="#study" class="qi"><i class="fas fa-book-open"></i><span>Study</span></a>
+    <a href="#contacts" class="qi"><i class="fas fa-user-tie"></i><span>Staff</span></a>
+    <a href="#events" class="qi"><i class="fas fa-calendar-alt"></i><span>Events</span></a>
+    <a href="#academic" class="qi"><i class="fas fa-clipboard-list"></i><span>Exams</span></a>
+    <a href="#emergency" class="qi"><i class="fas fa-phone-alt"></i><span>Emergency</span></a>
+    <a href="#enquiry" class="qi"><i class="fab fa-whatsapp"></i><span>Enquiry</span></a>
+  </div>
+</div>
+
+<!-- ANNOUNCEMENTS -->
+<section id="announcements" class="section section-alt">
+  <div class="container">
+    <div class="sec-hd fu">
+      <h2>📢 Notices &amp; Announcements</h2>
+      <div class="uline"></div>
+      <p>Important updates from the hostel administration</p>
+    </div>
+    <div class="ann-list">
+      <div class="ann fu">
+        <div class="ann-ic"><i class="fas fa-sun"></i></div>
+        <div>
+          <h4>Summer Holidays Announced <span class="tag tag-new">New</span></h4>
+          <p>Summer holidays have been declared. School and hostel will remain closed during the vacation period. Students must vacate the hostel by the last working day. <strong>School reopens on 12th June 2026.</strong> All hostel students must report by 5:00 PM on 12th June 2026 with all required supplies for the new term.</p>
+          <div class="ann-date"><i class="fas fa-clock"></i> Posted: May 2026</div>
+        </div>
+      </div>
+      <div class="ann fu">
+        <div class="ann-ic"><i class="fas fa-exclamation-circle"></i></div>
+        <div>
+          <h4>School Reopening – 12th June 2026 <span class="tag tag-urg">Important</span></h4>
+          <p>All hostel students are required to report back to the hostel on <strong>12th June 2026</strong>. Students must bring all stationery, books, and personal items required for the new academic term. Parents must drop students by 5:00 PM.</p>
+          <div class="ann-date"><i class="fas fa-clock"></i> Posted: May 2026</div>
+        </div>
+      </div>
+      <div class="ann fu">
+        <div class="ann-ic"><i class="fas fa-info-circle"></i></div>
+        <div>
+          <h4>Room Hygiene Inspection <span class="tag tag-info">Notice</span></h4>
+          <p>Monthly room hygiene inspection will be conducted regularly. All students are expected to maintain neat beds, clean uniforms, and tidy surroundings at all times.</p>
+          <div class="ann-date"><i class="fas fa-clock"></i> Standing Notice</div>
+        </div>
+      </div>
+      <div class="ann fu">
+        <div class="ann-ic"><i class="fas fa-rupee-sign"></i></div>
+        <div>
+          <h4>Hostel Fee Payment Reminder</h4>
+          <p>Monthly hostel fee must be paid by the 5th of every month to avoid late fine. Parents can pay at the hostel office between 9 AM – 5 PM on working days.</p>
+          <div class="ann-date"><i class="fas fa-clock"></i> Monthly Reminder</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MESS SCHEDULE -->
+<section id="mess" class="section">
+  <div class="container">
+    <div class="sec-hd fu">
+      <h2>🍛 Mess Schedule</h2>
+      <div class="uline"></div>
+      <p>Nutritious home-style meals served fresh every day</p>
+    </div>
+    <div class="mess-upload-box fu">
+      <div class="mess-top">
+        <h3><i class="fas fa-calendar-week"></i> &nbsp;Weekly Mess Menu</h3>
+        <span>Current Week</span>
+      </div>
+      <div class="mess-img-area">
+        <div class="mess-placeholder">
+          <i class="fas fa-image"></i>
+          <p><strong>Mess menu photo will be posted here</strong></p>
+          <p style="font-size:.8rem;margin-top:6px;opacity:.7;">Replace this with the weekly menu image when available</p>
+        </div>
+      </div>
+      <div class="mess-timings">
+        <div class="mt-box">
+          <div class="label">☀️ Breakfast</div>
+          <div class="time">8:00 – 8:20 AM</div>
+        </div>
+        <div class="mt-box">
+          <div class="label">🌞 Lunch</div>
+          <div class="time">12:40 – 1:10 PM</div>
+        </div>
+        <div class="mt-box">
+          <div class="label">🌙 Dinner</div>
+          <div class="time">7:00 – 7:30 PM</div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:14px;font-size:.82rem;color:var(--text-light);" class="fu">
+      <i class="fas fa-info-circle"></i> Evening snacks served at <strong>4:00 PM</strong> (Mon–Fri) and <strong>4:00 PM</strong> on Saturdays &nbsp;|&nbsp; Milk served at <strong>9:30 PM</strong> daily
+    </p>
+  </div>
+</section>
+
+<!-- STUDY HOURS & DAILY SCHEDULE -->
+<section id="study" class="section section-alt">
+  <div class="container">
+    <div class="sec-hd fu">
+      <h2>📚 Study Hours &amp; Daily Schedule</h2>
+      <div class="uline"></div>
+      <p>A structured day that builds discipline and academic excellence</p>
+    </div>
+
+    <!-- Schedule Tabs -->
+    <div class="fu" style="background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-bottom:22px;">
+      <div class="sched-tabs">
+        <button class="stab active" onclick="showSched('weekday')">Monday – Friday</button>
+        <button class="stab" onclick="showSched('saturday')">Saturday (Half Day)</button>
+        <button class="stab" onclick="showSched('holiday')">Holidays / Sundays</button>
+      </div>
+
+      <!-- WEEKDAY -->
+      <div id="sched-weekday" class="sched-panel active">
+        <p style="font-size:.82rem;color:var(--text-light);margin-bottom:12px;"><strong>Classes IV–VIII</strong> and <strong>IX–X</strong> follow the same weekday schedule</p>
+        <div style="overflow-x:auto;">
+        <table class="sched-table">
+          <thead><tr><th>From</th><th>To</th><th>Duration</th><th>Activity</th></tr></thead>
+          <tbody>
+            <tr><td>5:00 AM</td><td>5:40 AM</td><td>40 min</td><td>Wake-up &amp; Natural Calls</td></tr>
+            <tr><td>5:40 AM</td><td>5:45 AM</td><td>5 min</td><td>Gathering</td></tr>
+            <tr><td>5:45 AM</td><td>6:45 AM</td><td>1 hr</td><td>Shaka (Ekatmata Stotram)</td></tr>
+            <tr><td>6:45 AM</td><td>7:30 AM</td><td>45 min</td><td>📖 Study Hour</td></tr>
+            <tr><td>7:30 AM</td><td>8:00 AM</td><td>30 min</td><td>Bathing</td></tr>
+            <tr><td>8:00 AM</td><td>8:20 AM</td><td>20 min</td><td>🍳 Breakfast</td></tr>
+            <tr><td>8:20 AM</td><td>8:30 AM</td><td>10 min</td><td>Reporting at School</td></tr>
+            <tr><td>8:30 AM</td><td>4:00 PM</td><td>7.5 hrs</td><td>🏫 School Hours</td></tr>
+            <tr><td>4:00 PM</td><td>4:40 PM</td><td>40 min</td><td>🍎 Snacks</td></tr>
+            <tr><td>4:40 PM</td><td>4:45 PM</td><td>5 min</td><td>Gathering</td></tr>
+            <tr><td>4:45 PM</td><td>5:45 PM</td><td>1 hr</td><td>⚽ Games</td></tr>
+            <tr><td>5:45 PM</td><td>6:30 PM</td><td>45 min</td><td>Bathing</td></tr>
+            <tr><td>6:30 PM</td><td>6:35 PM</td><td>5 min</td><td>Gathering</td></tr>
+            <tr><td>6:35 PM</td><td>6:55 PM</td><td>20 min</td><td>🧘 Dhyanam &amp; Recitations</td></tr>
+            <tr><td>6:55 PM</td><td>7:00 PM</td><td>5 min</td><td>Readiness</td></tr>
+            <tr><td>7:00 PM</td><td>7:30 PM</td><td>30 min</td><td>🍽️ Dinner</td></tr>
+            <tr><td>7:30 PM</td><td>7:40 PM</td><td>10 min</td><td>Gathering</td></tr>
+            <tr><td>7:40 PM</td><td>8:30 PM</td><td>50 min</td><td>📖 Study Hour – I</td></tr>
+            <tr><td>8:30 PM</td><td>8:40 PM</td><td>10 min</td><td>Break</td></tr>
+            <tr><td>8:40 PM</td><td>9:30 PM</td><td>50 min</td><td>📖 Study Hour – II</td></tr>
+            <tr><td>9:30 PM</td><td>9:45 PM</td><td>15 min</td><td>🥛 Milk</td></tr>
+            <tr><td>9:45 PM</td><td>10:00 PM</td><td>15 min</td><td>🛏️ Go to Bed</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <!-- SATURDAY -->
+      <div id="sched-saturday" class="sched-panel">
+        <p style="font-size:.82rem;color:var(--text-light);margin-bottom:12px;"><strong>Saturday – Half Day Schedule</strong> (Classes IV–IX and X)</p>
+        <div style="overflow-x:auto;">
+        <table class="sched-table">
+          <thead><tr><th>From</th><th>To</th><th>Duration</th><th>Activity</th></tr></thead>
+          <tbody>
+            <tr><td>5:00 AM</td><td>5:40 AM</td><td>40 min</td><td>Wake-up &amp; Natural Calls</td></tr>
+            <tr><td>5:40 AM</td><td>5:45 AM</td><td>5 min</td><td>Gathering</td></tr>
+            <tr><td>5:45 AM</td><td>6:45 AM</td><td>1 hr</td><td>Shaka (Ekatmata Stotram)</td></tr>
+            <tr><td>6:45 AM</td><td>7:30 AM</td><td>45 min</td><td>📖 Study Hour</td></tr>
+            <tr><td>7:30 AM</td><td>8:00 AM</td><td>30 min</td><td>Bathing</td></tr>
+            <tr><td>8:00 AM</td><td>8:20 AM</td><td>20 min</td><td>🍳 Breakfast</td></tr>
+            <tr><td>8:20 AM</td><td>8:30 AM</td><td>10 min</td><td>Reporting at School</td></tr>
+            <tr><td>8:30 AM</td><td>12:40 PM</td><td>4 hrs 10 min</td><td>🏫 School Hours (Half Day)</td></tr>
+            <tr><td>12:40 PM</td><td>1:10 PM</td><td>30 min</td><td>🍽️ Lunch</td></tr>
+            <tr><td>1:10 PM</td><td>2:00 PM</td><td>50 min</td><td>Rest</td></tr>
+            <tr><td>2:00 PM</td><td>2:10 PM</td><td>10 min</td><td>Gathering</td></tr>
+            <tr><td>2:10 PM</td><td>3:00 PM</td><td>50 min</td><td>📖 Study Hour</td></tr>
+            <tr><td>3:00 PM</td><td>3:10 PM</td><td>10 min</td><td>Break</td></tr>
+            <tr><td>3:10 PM</td><td>4:00 PM</td><td>50 min</td><td>📖 Study Hour</td></tr>
+            <tr><td>4:00 PM</td><td>4:40 PM</td><td>40 min</td><td>🍎 Snacks</td></tr>
+            <tr><td>4:40 PM</td><td>4:45 PM</td><td>5 min</td><td>Gathering</td></tr>
+            <tr><td>4:45 PM</td><td>5:45 PM</td><td>1 hr</td><td>⚽ Games</td></tr>
+            <tr><td>5:45 PM</td><td>6:30 PM</td><td>45 min</td><td>Bathing</td></tr>
+            <tr><td>6:30 PM</td><td>6:35 PM</td><td>5 min</td><td>Gathering</td></tr>
+            <tr><td>6:35 PM</td><td>6:55 PM</td><td>20 min</td><td>🧘 Dhyanam &amp; Recitations</td></tr>
+            <tr><td>6:55 PM</td><td>7:00 PM</td><td>5 min</td><td>Readiness</td></tr>
+            <tr><td>7:00 PM</td><td>7:30 PM</td><td>30 min</td><td>🍽️ Dinner</td></tr>
+            <tr><td>7:30 PM</td><td>7:40 PM</td><td>10 min</td><td>Gathering</td></tr>
+            <tr><td>7:40 PM</td><td>8:30 PM</td><td>50 min</td><td>📖 Study Hour – I</td></tr>
+            <tr><td>8:30 PM</td><td>8:40 PM</td><td>10 min</td><td>Break</td></tr>
+            <tr><td>8:40 PM</td><td>9:30 PM</td><td>50 min</td><td>📖 Study Hour – II</td></tr>
+            <tr><td>9:30 PM</td><td>9:45 PM</td><td>15 min</td><td>🥛 Milk</td></tr>
+            <tr><td>9:45 PM</td><td>10:00 PM</td><td>15 min</td><td>🛏️ Go to Bed</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <!-- HOLIDAY -->
+      <div id="sched-holiday" class="sched-panel">
+        <p style="font-size:.82rem;color:var(--text-light);margin-bottom:12px;"><strong>Sunday / Holiday Schedule</strong></p>
+        <div style="overflow-x:auto;">
+        <table class="sched-table">
+          <thead><tr><th>From</th><th>To</th><th>Duration</th><th>Activity</th></tr></thead>
+          <tbody>
+            <tr><td>6:00 AM</td><td>6:40 AM</td><td>40 min</td><td>Wake-up &amp; Natural Calls</td></tr>
+            <tr><td>6:40 AM</td><td>6:45 AM</td><td>5 min</td><td>Gathering</td></tr>
+            <tr><td>6:45 AM</td><td>8:15 AM</td><td>1.5 hrs</td><td>Shaka (Ekatmata Stotram)</td></tr>
+            <tr><td>8:15 AM</td><td>8:55 AM</td><td>40 min</td><td>Bathing</td></tr>
+            <tr><td>8:55 AM</td><td>9:00 AM</td><td>5 min</td><td>Gathering</td></tr>
+            <tr><td>9:00 AM</td><td>9:20 AM</td><td>20 min</td><td>🍳 Breakfast</td></tr>
+            <tr><td>9:20 AM</td><td>9:30 AM</td><td>10 min</td><td>Gathering</td></tr>
+            <tr><td>9:30 AM</td><td>10:00 AM</td><td>30 min</td><td>Vandana &amp; Activities</td></tr>
+            <tr><td>10:00 AM</td><td>10:10 AM</td><td>10 min</td><td>Gathering</td></tr>
+            <tr><td>10:10 AM</td><td>11:10 AM</td><td>1 hr</td><td>📖 Study Hour – I</td></tr>
+            <tr><td>11:10 AM</td><td>11:20 AM</td><td>10 min</td><td>Break</td></tr>
+            <tr><td>11:20 AM</td><td>12:20 PM</td><td>1 hr</td><td>📖 Study Hour – II</td></tr>
+            <tr><td>12:20 PM</td><td>1:00 PM</td><td>40 min</td><td>🍽️ Lunch</td></tr>
+            <tr><td>1:00 PM</td><td>2:00 PM</td><td>1 hr</td><td>Rest</td></tr>
+            <tr><td>2:00 PM</td><td>2:10 PM</td><td>10 min</td><td>Gathering</td></tr>
+            <tr><td>2:10 PM</td><td>3:00 PM</td><td>50 min</td><td>📖 Study Hour</td></tr>
+            <tr><td>3:00 PM</td><td>3:10 PM</td><td>10 min</td><td>Break</td></tr>
+            <tr><td>3:10 PM</td><td>4:00 PM</td><td>50 min</td><td>📖 Study Hour</td></tr>
+            <tr><td>4:00 PM</td><td>4:40 PM</td><td>40 min</td><td>🍎 Snacks</td></tr>
+            <tr><td>4:40 PM</td><td>4:45 PM</td><td>5 min</td><td>Gathering</td></tr>
+            <tr><td>4:45 PM</td><td>5:45 PM</td><td>1 hr</td><td>⚽ Games</td></tr>
+            <tr><td>5:45 PM</td><td>6:30 PM</td><td>45 min</td><td>Bathing</td></tr>
+            <tr><td>6:30 PM</td><td>6:35 PM</td><td>5 min</td><td>Gathering</td></tr>
+            <tr><td>6:35 PM</td><td>6:55 PM</td><td>20 min</td><td>🧘 Dhyanam &amp; Recitations</td></tr>
+            <tr><td>6:55 PM</td><td>7:00 PM</td><td>5 min</td><td>Readiness</td></tr>
+            <tr><td>7:00 PM</td><td>7:30 PM</td><td>30 min</td><td>🍽️ Dinner</td></tr>
+            <tr><td>7:30 PM</td><td>7:40 PM</td><td>10 min</td><td>Gathering</td></tr>
+            <tr><td>7:40 PM</td><td>8:30 PM</td><td>50 min</td><td>📖 Study Hour – I</td></tr>
+            <tr><td>8:30 PM</td><td>8:40 PM</td><td>10 min</td><td>Break</td></tr>
+            <tr><td>8:40 PM</td><td>9:30 PM</td><td>50 min</td><td>📖 Study Hour – II</td></tr>
+            <tr><td>9:30 PM</td><td>9:45 PM</td><td>15 min</td><td>🥛 Milk</td></tr>
+            <tr><td>9:45 PM</td><td>10:00 PM</td><td>15 min</td><td>🛏️ Go to Bed</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rules -->
+    <div class="study-grid fu">
+      <div class="study-card">
+        <h3><i class="fas fa-gavel" style="color:var(--accent3)"></i> Hostel Rules &amp; Discipline</h3>
+        <ul class="rules-list">
+          <li><i class="fas fa-check-circle"></i> Strict silence to be maintained during study hours</li>
+          <li><i class="fas fa-check-circle"></i> Students must maintain proper code of conduct in hostel premises</li>
+          <li><i class="fas fa-check-circle"></i> No student may leave hostel without warden's permission</li>
+          <li><i class="fas fa-check-circle"></i> Beds must be made neatly before leaving for school</li>
+          <li><i class="fas fa-check-circle"></i> Respect all staff, teachers, and fellow students at all times</li>
+          <li><i class="fas fa-check-circle"></i> Ragging of any form is strictly prohibited</li>
+          <li><i class="fas fa-check-circle"></i> Gate closes at 9:45 PM – no late entry permitted</li>
+          <li><i class="fas fa-check-circle"></i> Parents must sign the gate register before taking students out</li>
+          <li><i class="fas fa-check-circle"></i> Any damage to hostel property will be charged to the student</li>
+        </ul>
+      </div>
+      <div class="study-card">
+        <h3><i class="fas fa-chalkboard-teacher" style="color:var(--accent3)"></i> Special Study Hour Mentors</h3>
+        <div class="tr-row"><span class="lbl">SH-1 Morning (6:45–7:30 AM)</span><span class="tm">Sri RR, Smt VSN Lakshmi</span></div>
+        <div class="tr-row"><span class="lbl">SH-1 Night (7:40–8:30 PM)</span><span class="tm" style="font-size:.78rem">Mathematics – Sri RR, Smt VSN Lakshmi<br>Science – Sri Koushik, Smt LD, Smt HL<br>Social – Smt NM, Sri Sivappa<br>English – Smt Vasavi, Sri GV, Smt PBV Rani<br>Telugu – Sri KHR</span></div>
+        <div class="tr-row"><span class="lbl">SH-2 Night (8:40–9:30 PM)</span><span class="tm">Subject-wise Mentors</span></div>
+        <div style="margin-top:14px;padding:12px;background:var(--light);border-radius:10px;font-size:.82rem;color:var(--text-light);">
+          <i class="fas fa-star" style="color:var(--accent)"></i> Study Hour Mentor: <strong>Sri Koushik garu</strong> – <a href="tel:+918885291604" style="color:var(--primary);font-weight:700;">+91 88852 91604</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAFF CONTACTS -->
+<section id="contacts" class="section">
+  <div class="container">
+    <div class="sec-hd fu">
+      <h2>👨‍🏫 Warden &amp; Staff Contacts</h2>
+      <div class="uline"></div>
+      <p>Reach out to hostel administration for any assistance</p>
+    </div>
+    <div class="contacts-grid">
+      <div class="ccard fu">
+        <div class="cavatar"><i class="fas fa-user-tie"></i></div>
+        <h4>Sri Vamsi garu</h4>
+        <div class="role">Chief Warden</div>
+        <div class="clinks">
+          <a class="clink" href="tel:+918328456172"><i class="fas fa-phone"></i> +91 83284 56172</a>
+          <a class="clink" href="https://wa.me/918328456172" target="_blank"><i class="fab fa-whatsapp" style="color:#25D366"></i> WhatsApp</a>
+          <div class="clink"><i class="fas fa-clock"></i> 8 AM – 8 PM</div>
+        </div>
+      </div>
+      <div class="ccard fu">
+        <div class="cavatar" style="background:linear-gradient(135deg,#c05621,#9c4221)"><i class="fas fa-user-shield"></i></div>
+        <h4>Sri Bhanu garu</h4>
+        <div class="role">Hostel Supervisor</div>
+        <div class="clinks">
+          <a class="clink" href="tel:+918099919911"><i class="fas fa-phone"></i> +91 80999 19911</a>
+          <a class="clink" href="https://wa.me/918099919911" target="_blank"><i class="fab fa-whatsapp" style="color:#25D366"></i> WhatsApp</a>
+          <div class="clink"><i class="fas fa-clock"></i> Available 24×7</div>
+        </div>
+      </div>
+      <div class="ccard fu">
+        <div class="cavatar" style="background:linear-gradient(135deg,#059669,#047857)"><i class="fas fa-book-reader"></i></div>
+        <h4>Sri Koushik garu</h4>
+        <div class="role">Study Hour Mentor</div>
+        <div class="clinks">
+          <a class="clink" href="tel:+918885291604"><i class="fas fa-phone"></i> +91 88852 91604</a>
+          <a class="clink" href="https://wa.me/918885291604" target="_blank"><i class="fab fa-whatsapp" style="color:#25D366"></i> WhatsApp</a>
+          <div class="clink"><i class="fas fa-clock"></i> Study Hours</div>
+        </div>
+      </div>
+      <div class="ccard fu">
+        <div class="cavatar" style="background:linear-gradient(135deg,#f4a12e,#d97706)"><i class="fas fa-utensils"></i></div>
+        <h4>Sri Ramu garu</h4>
+        <div class="role">Mess In-charge</div>
+        <div class="clinks">
+          <a class="clink" href="tel:+918341843418"><i class="fas fa-phone"></i> +91 83418 43418</a>
+          <a class="clink" href="https://wa.me/918341843418" target="_blank"><i class="fab fa-whatsapp" style="color:#25D366"></i> WhatsApp</a>
+          <div class="clink"><i class="fas fa-clock"></i> 5 AM – 9 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS & HOLIDAYS -->
+<section id="events" class="section section-alt">
+  <div class="container">
+    <div class="sec-hd fu">
+      <h2>📅 Events &amp; Holidays</h2>
+      <div class="uline"></div>
+      <p>Upcoming school events, celebrations, holidays and outing dates</p>
+    </div>
+    <div class="events-grid">
+      <div class="ev-card fu"><div class="ev-date"><div class="day">12</div><div class="mon">JUN</div></div><div class="ev-info"><h4>School Reopens</h4><p>Hostel students must report by 5:00 PM with all supplies for the new academic term 2026-27.</p><span class="ev-tag et-imp">Important</span></div></div>
+      <div class="ev-card fu"><div class="ev-date"><div class="day">21</div><div class="mon">JUN</div></div><div class="ev-info"><h4>International Yoga Day</h4><p>Yoga session and health awareness activities for all hostel students.</p><span class="ev-tag et-ev">Event</span></div></div>
+      <div class="ev-card fu"><div class="ev-date"><div class="day">25</div><div class="mon">JUN</div></div><div class="ev-info"><h4>Mohharram Holiday</h4><p>School and hostel observes Mohharram. Special schedule for the day.</p><span class="ev-tag et-hol">Holiday</span></div></div>
+      <div class="ev-card fu"><div class="ev-date"><div class="day">15</div><div class="mon">AUG</div></div><div class="ev-info"><h4>Independence Day</h4><p>Flag hoisting at 8:00 AM. All hostel students attend in full uniform.</p><span class="ev-tag et-hol">Holiday</span></div></div>
+      <div class="ev-card fu"><div class="ev-date"><div class="day">14</div><div class="mon">SEP</div></div><div class="ev-info"><h4>Vinayaka Chavithi</h4><p>Festive celebrations at the hostel. Special programme for all students.</p><span class="ev-tag et-hol">Holiday</span></div></div>
+      <div class="ev-card fu"><div class="ev-date"><div class="day">20</div><div class="mon">OCT</div></div><div class="ev-info"><h4>Dussehra / Vijaya Dasami</h4><p>Dussehra vacation: 10th Oct to 20th Oct 2026. Aksharabhasa ceremony on 17th Oct.</p><span class="ev-tag et-hol">Holiday</span></div></div>
+      <div class="ev-card fu"><div class="ev-date"><div class="day">8</div><div class="mon">NOV</div></div><div class="ev-info"><h4>Deepavali</h4><p>Deepavali celebrations at hostel with special events and festive meals.</p><span class="ev-tag et-hol">Holiday</span></div></div>
+      <div class="ev-card fu"><div class="ev-date"><div class="day">9</div><div class="mon">JAN</div></div><div class="ev-info"><h4>Annual Day</h4><p>Vijnana Vihara Annual Day 2027. Students selected for performances will receive a schedule.</p><span class="ev-tag et-ev">Event</span></div></div>
+      <div class="ev-card fu"><div class="ev-date"><div class="day">15</div><div class="mon">JAN</div></div><div class="ev-info"><h4>Sankranthi / Pongal</h4><p>Sankranthi holidays: 10th Jan to 17th Jan 2027. Students may go home for the festival.</p><span class="ev-tag et-hol">Holiday</span></div></div>
+      <div class="ev-card fu"><div class="ev-date"><div class="day">26</div><div class="mon">JAN</div></div><div class="ev-info"><h4>Republic Day</h4><p>Flag hoisting and parade. All hostel students must attend in full uniform.</p><span class="ev-tag et-hol">Holiday</span></div></div>
+    </div>
+
+    <!-- OUTING SCHEDULE -->
+    <div class="sec-hd fu" style="margin-top:52px;">
+      <h2>🚪 Outing Schedule 2026-27</h2>
+      <div class="uline"></div>
+      <p>Permitted outing dates for hostel students</p>
+    </div>
+    <div class="outing-grid fu">
+      <div class="ot-card"><div class="month">April 2026</div><div class="dates">24 Apr &amp; 11 Jun</div></div>
+      <div class="ot-card"><div class="month">June 2026</div><div class="no-out">No Outing</div></div>
+      <div class="ot-card"><div class="month">July 2026</div><div class="dates">25 Jul &amp; 26 Jul</div></div>
+      <div class="ot-card"><div class="month">August 2026</div><div class="dates">21 Aug &amp; 23 Aug</div></div>
+      <div class="ot-card"><div class="month">September 2026</div><div class="dates">12 Sep &amp; 14 Sep</div></div>
+      <div class="ot-card"><div class="month">October 2026</div><div class="dates">10 Oct &amp; 20 Oct</div></div>
+      <div class="ot-card"><div class="month">November 2026</div><div class="dates">28 Nov &amp; 29 Nov</div></div>
+      <div class="ot-card"><div class="month">December 2026</div><div class="dates">25 Dec &amp; 27 Dec</div></div>
+      <div class="ot-card"><div class="month">January 2027</div><div class="dates">10 Jan &amp; 17 Jan</div></div>
+      <div class="ot-card"><div class="month">February 2027</div><div class="no-out">No Outing</div></div>
+      <div class="ot-card"><div class="month">March 2027</div><div class="dates">26 Mar &amp; 31 Mar</div></div>
+      <div class="ot-card"><div class="month">April 2027</div><div class="dates">24 Apr &amp; 11 Jun</div></div>
+    </div>
+    <p style="text-align:center;margin-top:13px;font-size:.82rem;color:var(--text-light);" class="fu">
+      <i class="fas fa-info-circle"></i> Students may go out only on scheduled outing dates with parent/guardian. Gate register must be signed.
+    </p>
+  </div>
+</section>
+
+<!-- ACADEMIC / EXAM SCHEDULE -->
+<section id="academic" class="section">
+  <div class="container">
+    <div class="sec-hd fu">
+      <h2>🗓️ Examination Schedule – 2026-27</h2>
+      <div class="uline"></div>
+      <p>Vijnana Vihara School (CBSE) – Academic Year 2026-27 Assessment Plan</p>
+    </div>
+
+    <!-- Classes III–V -->
+    <div class="fu" style="margin-bottom:32px;">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--primary);margin-bottom:14px;">Classes III – V (Preparatory Stage)</h3>
+      <div class="cal-wrap">
+      <table class="cal-table">
+        <thead><tr><th>Period</th><th>Exam / Assessment</th><th>Dates</th><th>Marks Pattern</th></tr></thead>
+        <tbody>
+          <tr><td>Term 1</td><td><span class="exam-badge eb-pa">PA-I</span> Periodic Assessment – I</td><td>17 Mar – 25 Mar 2026 (6 WDs)</td><td>40M – Everyday Assessment</td></tr>
+          <tr><td>Term 1</td><td><span class="exam-badge eb-pa">PA-II</span> Periodic Assessment – II</td><td>01 May – 09 May 2026 (6 WDs)</td><td>40M</td></tr>
+          <tr><td>Term 1</td><td><span class="exam-badge eb-pa">PA-III</span> Periodic Assessment – III</td><td>07 Jul – 14 Jul 2026 (6 WDs)</td><td>40M</td></tr>
+          <tr><td>Term 2</td><td><span class="exam-badge eb-pa">PA-IV</span> Periodic Assessment – IV</td><td>31 Aug – 11 Sep 2026 (9 WDs)</td><td>40M – Incl. Other Subjects &amp; Practicals</td></tr>
+          <tr><td>Term 2</td><td><span class="exam-badge eb-pa">PA-V</span> Periodic Assessment – V</td><td>07 Oct – 15 Oct 2026 (6 WDs)</td><td>40M</td></tr>
+          <tr><td>Term 3</td><td><span class="exam-badge eb-pa">PA-VI</span> Periodic Assessment – VI</td><td>28 Dec – 06 Jan 2027 (9 WDs)</td><td>40M – Incl. Other Subjects &amp; Practicals</td></tr>
+          <tr><td>Pre-Annual</td><td><span class="exam-badge eb-pre">Pre-Annual</span></td><td>18 Jan – 29 Jan 2027</td><td>40M (50% syllabus)</td></tr>
+          <tr><td>Annual</td><td><span class="exam-badge eb-annual">Annual Exam</span></td><td>01 Feb – 12 Feb 2027 (11 WDs)</td><td>PA(10M) + Term(40M) + IA(50M)</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <!-- Classes VI–VIII -->
+    <div class="fu" style="margin-bottom:32px;">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--primary);margin-bottom:14px;">Classes VI – VIII (Middle Stage)</h3>
+      <div class="cal-wrap">
+      <table class="cal-table">
+        <thead><tr><th>Period</th><th>Exam / Assessment</th><th>Dates</th><th>Marks Pattern</th></tr></thead>
+        <tbody>
+          <tr><td>Term 1</td><td><span class="exam-badge eb-pa">PA-I</span> Periodic Assessment – I</td><td>07 Jul – 14 Jul 2026 (6 WDs)</td><td>40M</td></tr>
+          <tr><td>Term 1</td><td><span class="exam-badge eb-term">Term-1</span> Term End Assessment</td><td>31 Aug – 11 Sep 2026 (9 WDs)</td><td>60M – Incl. Other Subjects &amp; Practicals</td></tr>
+          <tr><td>Term 2</td><td><span class="exam-badge eb-pa">PA-II</span> Periodic Assessment – II</td><td>09 Nov – 16 Nov 2026 (6 WDs)</td><td>40M</td></tr>
+          <tr><td>Term 2</td><td><span class="exam-badge eb-term">Term-2</span> Term End Assessment</td><td>31 Dec – 06 Jan 2027</td><td>60M – Incl. Other Subjects &amp; Practicals</td></tr>
+          <tr><td>Pre-Annual</td><td><span class="exam-badge eb-pre">Pre-Annual</span></td><td>15 Feb – 01 Mar 2027 (12 WDs)</td><td>60M (60–80% syllabus)</td></tr>
+          <tr><td>Annual</td><td><span class="exam-badge eb-annual">Annual Exam</span></td><td>18 Mar – 25 Mar 2027 (6 WDs)</td><td>PA(10M) + Term(60M) + IA(30M)</td></tr>
+          <tr><td>Other Subjects</td><td>Theory &amp; Practicals</td><td>02 Mar – 10 Mar 2027</td><td>—</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <!-- Classes IX–X -->
+    <div class="fu" style="margin-bottom:32px;">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--primary);margin-bottom:14px;">Classes IX – X (Secondary Stage)</h3>
+      <div class="cal-wrap">
+      <table class="cal-table">
+        <thead><tr><th>Period</th><th>Exam / Assessment</th><th>Dates</th><th>Remarks</th></tr></thead>
+        <tbody>
+          <tr><td>Term 1</td><td><span class="exam-badge eb-pa">PA-I</span> Periodic Assessment – I</td><td>07 Jul – 14 Jul 2026 (6 WDs)</td><td>40M – Classes IX &amp; X</td></tr>
+          <tr><td>Term 1</td><td><span class="exam-badge eb-pa">PA-II</span> Periodic Assessment – II</td><td>31 Aug – 11 Sep 2026 (9 WDs)</td><td>Incl. Other Subjects, Theory &amp; Practicals</td></tr>
+          <tr><td>Term 2</td><td><span class="exam-badge eb-pa">PA-III</span> Periodic Assessment – III</td><td>09 Nov – 16 Nov 2026 (6 WDs)</td><td>—</td></tr>
+          <tr><td>Term 2</td><td><span class="exam-badge eb-pa">PA-IV</span> Periodic Assessment – IV</td><td>28 Dec – 06 Jan 2027</td><td>Incl. Other Subjects, Theory &amp; Practicals</td></tr>
+          <tr><td>Revision</td><td><span class="exam-badge eb-rev">RT-I</span> Revision Test – I (Class X)</td><td>21 Oct – 03 Nov 2026</td><td>35% Syllabus</td></tr>
+          <tr><td>Revision</td><td><span class="exam-badge eb-rev">RT-II</span> Revision Test – II (Class X)</td><td>09 Nov – 22 Nov 2026</td><td>35% Syllabus</td></tr>
+          <tr><td>Revision</td><td><span class="exam-badge eb-rev">RT-III</span> Revision Test – III (Class X)</td><td>06 Dec – 19 Dec 2026</td><td>30% Syllabus</td></tr>
+          <tr><td>Pre-Board</td><td><span class="exam-badge eb-pre">Pre-Board I</span> (Class X)</td><td>27 Dec – 06 Jan 2027</td><td>Other Subjects: 22–23 Dec 2026</td></tr>
+          <tr><td>Pre-Board</td><td><span class="exam-badge eb-pre">Pre-Board II</span> (Class X)</td><td>18 Jan – 29 Jan 2027</td><td>—</td></tr>
+          <tr><td>Pre-Board</td><td><span class="exam-badge eb-pre">Pre-Board III</span> (Class X)</td><td>31 Jan – 10 Feb 2027</td><td>—</td></tr>
+          <tr><td>Annual (IX)</td><td><span class="exam-badge eb-pre">Pre-Annual</span> Class IX</td><td>16 Feb – 22 Feb 2027 (5 WDs)</td><td>—</td></tr>
+          <tr><td>Annual (IX)</td><td><span class="exam-badge eb-annual">Annual Exam</span> Class IX</td><td>19 Mar – 25 Mar 2027 (5 WDs)</td><td>—</td></tr>
+          <tr><td>Board</td><td><span class="exam-badge eb-board">CBSE Board Exams</span> Class X</td><td>March 2027</td><td>Classes start from 16th Feb 2027. Other subjects: 02–10 Mar 2027</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <p style="text-align:center;font-size:.82rem;color:var(--text-light);" class="fu">
+      <i class="fas fa-info-circle"></i> Schedule subject to change – please confirm with the school office.
+    </p>
+  </div>
+</section>
+
+<!-- EMERGENCY -->
+<section id="emergency" class="section section-alt">
+  <div class="container">
+    <div class="sec-hd fu">
+      <h2>📞 Emergency Contacts</h2>
+      <div class="uline"></div>
+      <p>Keep these numbers saved — available around the clock</p>
+    </div>
+    <div class="em-grid">
+      <div class="em-card fu"><i class="fas fa-user-shield"></i><h4>Chief Warden</h4><a href="tel:+918328456172">+91 83284 56172</a></div>
+      <div class="em-card fu"><i class="fas fa-user-tie"></i><h4>Hostel Supervisor</h4><a href="tel:+918099919911">+91 80999 19911</a></div>
+      <div class="em-card fu"><i class="fas fa-book-reader"></i><h4>Study Hour Mentor</h4><a href="tel:+918885291604">+91 88852 91604</a></div>
+      <div class="em-card fu"><i class="fas fa-utensils"></i><h4>Mess In-charge</h4><a href="tel:+918341843418">+91 83418 43418</a></div>
+      <div class="em-card fu"><i class="fas fa-ambulance"></i><h4>Medical / Ambulance</h4><a href="tel:108">108 (Free)</a></div>
+      <div class="em-card fu"><i class="fas fa-fire-extinguisher"></i><h4>Fire Emergency</h4><a href="tel:101">101 (Fire)</a></div>
+      <div class="em-card fu"><i class="fas fa-phone-volume"></i><h4>Police</h4><a href="tel:100">100 (Police)</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY -->
+<section id="enquiry" class="section">
+  <div class="container">
+    <div class="sec-hd fu">
+      <h2>✉️ Hostel Enquiry</h2>
+      <div class="uline"></div>
+      <p>Submit your enquiry — it will be sent directly to the warden's WhatsApp</p>
+    </div>
+    <div class="enq-wrap">
+      <div class="form-card fu">
+        <h3><i class="fab fa-whatsapp" style="color:#25D366"></i> Send Enquiry via WhatsApp</h3>
+        <div class="fg"><label>Parent / Guardian Name</label><input id="f-name" type="text" placeholder="Full name"></div>
+        <div class="fg"><label>Student Name</label><input id="f-student" type="text" placeholder="Student's full name"></div>
+        <div class="fg">
+          <label>Class</label>
+          <select id="f-class">
+            <option value="">Select class...</option>
+            <option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option>
+            <option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option>
+            <option>Class 9</option><option>Class 10</option>
+          </select>
+        </div>
+        <div class="fg"><label>Mobile Number</label><input id="f-mobile" type="tel" placeholder="+91 XXXXX XXXXX"></div>
+        <div class="fg">
+          <label>Enquiry Type</label>
+          <select id="f-type">
+            <option value="">Select type...</option>
+            <option>New Admission to Hostel</option>
+            <option>Fee Payment Query</option>
+            <option>Leave / Outing Request</option>
+            <option>Mess / Food Complaint</option>
+            <option>Health / Medical Issue</option>
+            <option>General Query</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg"><label>Message</label><textarea id="f-msg" placeholder="Describe your enquiry..."></textarea></div>
+        <button class="wa-btn" onclick="sendWA()"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
+        <p style="margin-top:9px;font-size:.76rem;color:var(--text-light);text-align:center;">
+          <i class="fas fa-info-circle"></i> This opens WhatsApp with your details pre-filled. Just tap Send.
+        </p>
+      </div>
+      <div class="enq-info fu" style="transition-delay:.15s">
+        <div class="info-blk"><i class="fas fa-map-marker-alt"></i><div><h4>Hostel Address</h4><p>Vijnana Vihara School Hostel, Nutakki, Andhra Pradesh</p></div></div>
+        <div class="info-blk"><i class="fas fa-clock"></i><div><h4>Office Hours</h4><p>Monday – Saturday: 8:00 AM to 7:00 PM<br>Sunday: 10:00 AM – 5:00 PM (Parents visiting)</p></div></div>
+        <div class="info-blk"><i class="fas fa-calendar-check"></i><div><h4>Parents Visiting Hours</h4><p>Every Sunday: 10:00 AM – 5:00 PM<br>Students allowed out only with parent/guardian. Gate register must be signed.</p></div></div>
+        <div class="info-blk"><i class="fas fa-phone"></i><div><h4>Key Contacts</h4><p>Chief Warden (Sri Vamsi garu): +91 83284 56172<br>Supervisor (Sri Bhanu garu): +91 80999 19911<br>Study Mentor (Sri Koushik garu): +91 88852 91604<br>Mess (Sri Ramu garu): +91 83418 43418</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand fu">
+      <div class="fn">Vijnana Vihara <span>Student Hub</span></div>
+      <p>Official portal for the Hostel of Vijnana Vihara School, Nutakki. Affiliated to CBSE, New Delhi (Affiliation No: 130693). A safe, disciplined and nurturing home for students of Classes 1–10.</p>
+      <div class="foot-socials">
+        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="foot-col fu"><h4>Quick Links</h4><a href="#announcements">Notices</a><a href="#mess">Mess Schedule</a><a href="#study">Study Hours</a><a href="#events">Events</a><a href="#academic">Exam Schedule</a></div>
+    <div class="foot-col fu"><h4>Hostel Info</h4><a href="#contacts">Warden & Staff</a><a href="#events">Outing Schedule</a><a href="#emergency">Emergency Contacts</a><a href="#enquiry">Enquiry</a></div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2026 Vijnana Vihara Student Hub · Nutakki, Andhra Pradesh · CBSE Affiliation No: 130693</p>
+    <p>Built with ❤️ for students &amp; parents</p>
+  </div>
+</footer>
+
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<script>
+  // Mobile nav
+  const ham = document.getElementById('hamburger');
+  const panel = document.getElementById('mobPanel');
+  const closeBtn = document.getElementById('mobClose');
+  ham.addEventListener('click', () => panel.classList.add('open'));
+  closeBtn.addEventListener('click', () => panel.classList.remove('open'));
+  function cn() { panel.classList.remove('open'); }
+
+  // Schedule tabs
+  function showSched(id) {
+    document.querySelectorAll('.sched-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.stab').forEach(t => t.classList.remove('active'));
+    document.getElementById('sched-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Fade up
+  const fus = document.querySelectorAll('.fu');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('vis'), i * 55);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+  fus.forEach(el => obs.observe(el));
+
+  // Back to top
+  const btt = document.getElementById('btt');
+  window.addEventListener('scroll', () => btt.classList.toggle('vis', scrollY > 400));
+
+  // Active nav
+  const secs = document.querySelectorAll('section[id]');
+  const pills = document.querySelectorAll('.nav-pill');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (scrollY >= s.offsetTop - 110) cur = s.id; });
+    pills.forEach(p => p.classList.toggle('active', p.getAttribute('href') === '#' + cur));
+  });
+
+  // WhatsApp enquiry
+  function sendWA() {
+    const name    = document.getElementById('f-name').value.trim();
+    const student = document.getElementById('f-student').value.trim();
+    const cls     = document.getElementById('f-class').value;
+    const mobile  = document.getElementById('f-mobile').value.trim();
+    const type    = document.getElementById('f-type').value;
+    const msg     = document.getElementById('f-msg').value.trim();
+
+    if (!name || !mobile || !type) {
+      alert('Please fill in Parent Name, Mobile Number, and Enquiry Type.');
+      return;
+    }
+
+    const text =
+      `🏫 *Vijnana Vihara Student Hub Enquiry*\n` +
+      `_Nutakki School & Hostel_\n\n` +
+      `👨‍👦 *Parent Name:* ${name}\n` +
+      `🎒 *Student Name:* ${student || 'N/A'}\n` +
+      `📖 *Class:* ${cls || 'N/A'}\n` +
+      `📱 *Mobile:* ${mobile}\n` +
+      `📋 *Enquiry Type:* ${type}\n` +
+      `💬 *Message:* ${msg || 'No additional details'}\n\n` +
+      `_Sent via Vijnana Vihara Student Hub Portal_`;
+
+    const waNum = '918328456172'; // Chief Warden Sri Vamsi garu
+    const btn = document.querySelector('.wa-btn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> &nbsp;Opening WhatsApp...';
+
+    setTimeout(() => {
+      window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(text)}`, '_blank');
+      btn.innerHTML = '<i class="fas fa-check"></i> &nbsp;Sent! Check WhatsApp.';
+      setTimeout(() => {
+        btn.innerHTML = '<i class="fab fa-whatsapp"></i> Send via WhatsApp';
+      }, 4000);
+    }, 700);
+  }
+</script>
+</body>
+</html>
